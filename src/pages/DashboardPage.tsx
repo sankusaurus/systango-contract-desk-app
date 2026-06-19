@@ -10,6 +10,7 @@ import {
   UsersRound,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { EmptyState } from "../components/EmptyState";
 import { MatterCard } from "../components/MatterCard";
 import { PageHeader } from "../components/PageHeader";
 import { Badge, RiskBadge, StatusBadge } from "../components/ui/badge";
@@ -66,6 +67,16 @@ export function DashboardPage() {
         ))}
       </section>
 
+      {!data.matters.length ? (
+        <div className="mt-9">
+          <EmptyState
+            title="Your workspace is ready"
+            description="Create your first agreement negotiation or debt recovery matter. No sample clients or records are included."
+            action={<Button asChild variant="accent"><Link to="/matters?new=1">Create first matter</Link></Button>}
+          />
+        </div>
+      ) : (
+        <>
       <section className="mt-9">
         <div className="mb-4 flex items-end justify-between">
           <div>
@@ -184,6 +195,8 @@ export function DashboardPage() {
           </div>
         </Card>
       </section>
+        </>
+      )}
     </>
   );
 }

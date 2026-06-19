@@ -30,7 +30,7 @@ browser localStorage
 - `src/lib/validation.ts` defines the versioned Zod data contract.
 - `src/lib/storage.ts` handles local browser persistence.
 - `src/lib/data.ts` contains immutable collection update and delete helpers.
-- `src/data/seed.ts` provides the initial demonstration workspace.
+- `src/data/empty.ts` provides the initial empty workspace.
 - `src/types.ts` defines domain entities and controlled values.
 - `src/test/` and adjacent `*.test.*` files contain automated tests.
 
@@ -49,12 +49,12 @@ systango-contract-desk:v1
 ```
 
 Data is validated on JSON import. Invalid, corrupted, or unavailable storage
-falls back to the demonstration seed. Storage write failures are shown in the
+falls back to an empty workspace. Storage write failures are shown in the
 Settings screen.
 
-Legacy version 1 records are normalized during validation. Missing matter
-workflow and decision-request fields are inferred so existing browser data and
-older JSON exports remain usable.
+Legacy version 1 records are normalized during validation. Known sample records
+are removed during the version 2 browser-storage migration, while unrelated
+user-created records are preserved.
 
 ## Data integrity
 

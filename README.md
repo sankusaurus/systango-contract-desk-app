@@ -82,19 +82,11 @@ Use **Settings → Export JSON** to download a complete backup. Use **Import JSO
 
 The schema is versioned (`version: 1`) and validated with Zod. The state layer is separated from the UI so a future API-backed repository can replace local persistence without rebuilding the screens.
 
-## Included sample data
+## Clean workspace
 
-The demo workspace includes:
-
-- Reconome
-- Procurement Sharks
-- Data Driven Decisions
-- Greenleaf
-
-It also includes standard positions for invoice disputes, IP assignment, liability caps, confidentiality return/destruction, acceptance, and client dependencies.
-
-Greenleaf and Home Royalties are separate debt recovery matters. The remaining
-sample matters are agreement negotiations.
+The application starts empty and contains no sample clients, matters, clauses,
+documents, risks, decisions, or tasks. Create the first matter from the
+dashboard or import a validated JSON backup.
 
 ## Current limitations
 

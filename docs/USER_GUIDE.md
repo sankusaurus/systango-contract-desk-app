@@ -68,9 +68,6 @@ existing data must be retained.
 - Do not rely on browser data as the only copy of important negotiation records.
 - Source links should point to access-controlled document repositories.
 - Deleting a matter also removes its related records from the local workspace.
-- Reset restores the included demonstration data.
-
-## Sample recovery matters
-
-Greenleaf and Home Royalties are intentionally separate debt recovery matters.
-They have independent claim values, evidence, risks, decisions, and actions.
+- **Clear workspace** removes all browser-local matters and records after a
+  confirmation warning.
+- The application starts empty and includes no sample clients or records.

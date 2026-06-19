@@ -1,46 +1,60 @@
-import { seedData } from "../data/seed";
+import { emptyData } from "../data/empty";
 import type { AppData } from "../types";
 import { validateImport } from "./validation";
 
-export const STORAGE_KEY = "systango-contract-desk:v1";
+export const STORAGE_KEY = "systango-contract-desk:v2";
+export const LEGACY_STORAGE_KEY = "systango-contract-desk:v1";
+
+const sampleMatterIds = new Set([
+  "matter_reconome",
+  "matter_procurement_sharks",
+  "matter_data_driven",
+  "matter_greenleaf",
+  "matter_home_royalties",
+]);
+
+const sampleClauseLibraryIds = new Set([
+  "library_invoice_dispute",
+  "library_ip_assignment",
+  "library_liability_cap",
+  "library_confidentiality",
+  "library_acceptance",
+  "library_dependencies",
+]);
 
 export interface StorageLike {
   getItem(key: string): string | null;
   setItem(key: string, value: string): void;
 }
 
+function removeSampleRecords(data: AppData): AppData {
+  const matters = data.matters.filter((matter) => !sampleMatterIds.has(matter.id));
+  const matterIds = new Set(matters.map((matter) => matter.id));
+  return {
+    ...data,
+    matters,
+    documents: data.documents.filter((item) => matterIds.has(item.matterId)),
+    negotiationEntries: data.negotiationEntries.filter((item) => matterIds.has(item.matterId)),
+    clausePositions: data.clausePositions.filter((item) => matterIds.has(item.matterId)),
+    clauseLibrary: data.clauseLibrary.filter((item) => !sampleClauseLibraryIds.has(item.id)),
+    risks: data.risks.filter((item) => matterIds.has(item.matterId)),
+    approvals: data.approvals.filter((item) => matterIds.has(item.matterId)),
+    tasks: data.tasks.filter((item) => matterIds.has(item.matterId)),
+  };
+}
+
 export function loadStoredData(storage: StorageLike | undefined): AppData {
-  if (!storage) return seedData;
+  if (!storage) return emptyData;
 
   try {
     const raw = storage.getItem(STORAGE_KEY);
-    if (!raw) return seedData;
-    const data = validateImport(JSON.parse(raw));
-    const sampleMatterIds = new Set([
-      "matter_reconome",
-      "matter_procurement_sharks",
-      "matter_data_driven",
-      "matter_greenleaf",
-    ]);
-    const isSampleWorkspace = data.matters.some((matter) => sampleMatterIds.has(matter.id));
-    if (!isSampleWorkspace || data.matters.some((matter) => matter.id === "matter_home_royalties")) {
-      return data;
-    }
+    if (raw) return validateImport(JSON.parse(raw));
 
-    const homeMatter = seedData.matters.find((matter) => matter.id === "matter_home_royalties");
-    if (!homeMatter) return data;
-    return {
-      ...data,
-      matters: [...data.matters, homeMatter],
-      documents: [...data.documents, ...seedData.documents.filter((item) => item.matterId === homeMatter.id)],
-      negotiationEntries: [...data.negotiationEntries, ...seedData.negotiationEntries.filter((item) => item.matterId === homeMatter.id)],
-      clausePositions: [...data.clausePositions, ...seedData.clausePositions.filter((item) => item.matterId === homeMatter.id)],
-      risks: [...data.risks, ...seedData.risks.filter((item) => item.matterId === homeMatter.id)],
-      approvals: [...data.approvals, ...seedData.approvals.filter((item) => item.matterId === homeMatter.id)],
-      tasks: [...data.tasks, ...seedData.tasks.filter((item) => item.matterId === homeMatter.id)],
-    };
+    const legacyRaw = storage.getItem(LEGACY_STORAGE_KEY);
+    if (!legacyRaw) return emptyData;
+    return removeSampleRecords(validateImport(JSON.parse(legacyRaw)));
   } catch {
-    return seedData;
+    return emptyData;
   }
 }
 

@@ -1,0 +1,17 @@
+{
+  "name": "Systango Contract Desk",
+  "short_name": "Contract Desk",
+  "description": "Contract negotiation and debt recovery control workspace.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#07101e",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -5,7 +5,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { seedData } from "../data/seed";
+import { emptyData } from "../data/empty";
 import { removeEntity, removeMatter, upsertEntity } from "../lib/data";
 import { loadStoredData, persistData } from "../lib/storage";
 import { validateImport } from "../lib/validation";
@@ -46,7 +46,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
 
   const replaceData = useCallback((next: AppData) => setData(validateImport(next)), []);
   const importData = useCallback((value: unknown) => validateImport(value), []);
-  const resetData = useCallback(() => setData(seedData), []);
+  const resetData = useCallback(() => setData(emptyData), []);
 
   const value = useMemo<AppStoreValue>(
     () => ({

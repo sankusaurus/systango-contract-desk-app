@@ -35,7 +35,7 @@ export function SettingsPage() {
 
   return (
     <>
-      <PageHeader eyebrow="Workspace control" title="Settings" description="Manage local persistence, backups, restores, and demo data for this browser-based workspace." />
+      <PageHeader eyebrow="Workspace control" title="Settings" description="Manage local persistence, backups, restores, and workspace data for this browser-based application." />
       <div className="grid gap-5 lg:grid-cols-2">
         <Card className="p-6">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-700"><HardDrive className="h-5 w-5" /></div>
@@ -61,13 +61,13 @@ export function SettingsPage() {
         </Card>
         <Card className="p-6 lg:col-span-2">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div><h2 className="font-bold text-slate-950">Reset demo workspace</h2><p className="mt-1 text-sm text-slate-500">Restore the supplied sample matters and standard legal positions.</p></div>
-            <Button variant="outline" onClick={() => setResetOpen(true)}><RotateCcw className="h-4 w-4" /> Reset seed data</Button>
+            <div><h2 className="font-bold text-slate-950">Clear workspace</h2><p className="mt-1 text-sm text-slate-500">Remove every matter and related record stored in this browser.</p></div>
+            <Button variant="outline" onClick={() => setResetOpen(true)}><RotateCcw className="h-4 w-4" /> Clear all data</Button>
           </div>
         </Card>
       </div>
       <Dialog open={pendingImport !== null} onOpenChange={(open) => { if (!open) setPendingImport(null); }} title="Overwrite current workspace?" description={`This valid backup contains ${pendingImport?.matters.length ?? 0} matters. Your current browser data will be replaced.`} width="md"><div className="flex justify-end gap-3"><Button variant="outline" onClick={() => setPendingImport(null)}>Cancel</Button><Button variant="destructive" onClick={() => { if (pendingImport) replaceData(pendingImport); setPendingImport(null); }}>Import and overwrite</Button></div></Dialog>
-      <Dialog open={resetOpen} onOpenChange={setResetOpen} title="Reset to sample data?" description="All current browser data will be replaced by the demo workspace." width="md"><div className="flex justify-end gap-3"><Button variant="outline" onClick={() => setResetOpen(false)}>Cancel</Button><Button variant="destructive" onClick={() => { resetData(); setResetOpen(false); }}>Reset workspace</Button></div></Dialog>
+      <Dialog open={resetOpen} onOpenChange={setResetOpen} title="Clear this workspace?" description="All matters and related records stored in this browser will be removed. Export a backup first if needed." width="md"><div className="flex justify-end gap-3"><Button variant="outline" onClick={() => setResetOpen(false)}>Cancel</Button><Button variant="destructive" onClick={() => { resetData(); setResetOpen(false); }}>Clear workspace</Button></div></Dialog>
     </>
   );
 }

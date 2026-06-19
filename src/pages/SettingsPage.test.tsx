@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
-import { seedData } from "../data/seed";
 import { AppStoreProvider } from "../store/AppStore";
+import { testData } from "../test/fixtures";
 import { SettingsPage } from "./SettingsPage";
 
 function fileWithText(text: string) {
@@ -53,10 +53,10 @@ describe("settings import flow", () => {
     const input = container.querySelector<HTMLInputElement>('input[type="file"]');
 
     fireEvent.change(input!, {
-      target: { files: [fileWithText(JSON.stringify(seedData))] },
+      target: { files: [fileWithText(JSON.stringify(testData))] },
     });
 
     expect(await screen.findByRole("dialog", { name: "Overwrite current workspace?" })).toBeInTheDocument();
-    expect(screen.getByText(/contains 5 matters/i)).toBeInTheDocument();
+    expect(screen.getByText(/contains 2 matters/i)).toBeInTheDocument();
   });
 });

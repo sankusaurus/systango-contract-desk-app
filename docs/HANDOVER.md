@@ -7,7 +7,7 @@ The repository contains a working MVP for contract negotiation tracking with:
 - dashboard and portfolio reporting;
 - matter creation, editing, search, and detail views;
 - distinct agreement negotiation and debt recovery workflows;
-- separate Greenleaf and Home Royalties recovery matters;
+- empty-by-default production workspace with no sample records;
 - document metadata and source-link tracking;
 - negotiation and clause-position history;
 - risk, actionable internal decision, and task registers;
@@ -22,7 +22,7 @@ Verified on 18 June 2026:
 
 - ESLint: passed
 - TypeScript strict build check: passed
-- Vitest: 6 test files and 27 tests passed
+- Vitest: 6 test files and 28 tests passed
 - Vite production build: passed
 - Local HTTP response: `200 OK`
 - Browser dashboard render: passed

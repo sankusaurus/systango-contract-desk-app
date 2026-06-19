@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { seedData } from "../data/seed";
+import { testData } from "../test/fixtures";
 import { removeEntity, removeMatter, upsertEntity } from "./data";
 
 describe("data operations", () => {
   it("adds and updates only the matching collection type", () => {
-    const created = { ...seedData.tasks[0], id: "task_test", title: "New task" };
-    const afterCreate = upsertEntity(seedData, "tasks", created);
+    const created = { ...testData.tasks[0], id: "task_test", title: "New task" };
+    const afterCreate = upsertEntity(testData, "tasks", created);
     expect(afterCreate.tasks).toContainEqual(created);
-    expect(afterCreate.matters).toEqual(seedData.matters);
+    expect(afterCreate.matters).toEqual(testData.matters);
 
     const updated = { ...created, title: "Updated task" };
     const afterUpdate = upsertEntity(afterCreate, "tasks", updated);
@@ -15,8 +15,8 @@ describe("data operations", () => {
   });
 
   it("deletes a matter and every matter-owned record atomically", () => {
-    const matterId = "matter_reconome";
-    const result = removeMatter(seedData, matterId);
+    const matterId = "matter_alpha";
+    const result = removeMatter(testData, matterId);
 
     expect(result.matters.some((record) => record.id === matterId)).toBe(false);
     expect(result.documents.some((record) => record.matterId === matterId)).toBe(false);
@@ -25,12 +25,12 @@ describe("data operations", () => {
     expect(result.risks.some((record) => record.matterId === matterId)).toBe(false);
     expect(result.approvals.some((record) => record.matterId === matterId)).toBe(false);
     expect(result.tasks.some((record) => record.matterId === matterId)).toBe(false);
-    expect(result.clauseLibrary).toEqual(seedData.clauseLibrary);
+    expect(result.clauseLibrary).toEqual(testData.clauseLibrary);
   });
 
   it("clears task links when their document is deleted", () => {
-    const linkedTask = seedData.tasks.find((task) => task.linkedDocumentId)!;
-    const result = removeEntity(seedData, "documents", linkedTask.linkedDocumentId);
+    const linkedTask = testData.tasks.find((task) => task.linkedDocumentId)!;
+    const result = removeEntity(testData, "documents", linkedTask.linkedDocumentId);
     expect(result.documents.some((document) => document.id === linkedTask.linkedDocumentId)).toBe(false);
     expect(result.tasks.find((task) => task.id === linkedTask.id)?.linkedDocumentId).toBe("");
   });

@@ -172,7 +172,7 @@ export function MatterForm({
       </Field>
       <FormGrid>
         <Field label={isRecovery ? "Debtor / account name" : "Client name"} required error={errors.clientName}>
-          <Input value={matter.clientName} onChange={(e) => set("clientName", e.target.value)} placeholder={isRecovery ? "e.g. Home Royalties" : "e.g. Acme Corp"} />
+          <Input value={matter.clientName} onChange={(e) => set("clientName", e.target.value)} placeholder={isRecovery ? "e.g. Outstanding customer account" : "e.g. Client name"} />
         </Field>
         <Field label={isRecovery ? "Debtor legal entity" : "Counterparty entity"}>
           <Input value={matter.counterpartyEntity} onChange={(e) => set("counterpartyEntity", e.target.value)} />

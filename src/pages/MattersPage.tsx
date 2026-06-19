@@ -137,9 +137,11 @@ export function MattersPage() {
         </div>
       ) : (
         <EmptyState
-          title="No matters match these filters"
-          description="Try a broader search or clear one of the portfolio filters."
-          action={<Button variant="outline" onClick={() => { updateQuery(""); setCategory(""); setStage(""); setRisk(""); setOwner(""); }}>Clear filters</Button>}
+          title={data.matters.length ? "No matters match these filters" : "No matters yet"}
+          description={data.matters.length ? "Try a broader search or clear one of the portfolio filters." : "Create an agreement negotiation or debt recovery matter to begin."}
+          action={data.matters.length
+            ? <Button variant="outline" onClick={() => { updateQuery(""); setCategory(""); setStage(""); setRisk(""); setOwner(""); }}>Clear filters</Button>
+            : <Button variant="accent" onClick={() => setSearchParams({ new: "1" })}><Plus className="h-4 w-4" /> Create first matter</Button>}
         />
       )}
 
